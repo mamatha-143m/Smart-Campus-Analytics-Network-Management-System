@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartcampus.controller.ReportController"
+      styleClass="content-pane" spacing="20">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <Label text="Report Generation" styleClass="page-title"/>
+
+    <!-- Report cards grid -->
+    <HBox spacing="16">
+        <!-- Student Reports -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12">
+            <Label text="👥 Student Reports" styleClass="card-title"/>
+            <Label text="Generate full student master list reports with department, CGPA, and admission details."
+                   wrapText="true" styleClass="card-body"/>
+            <HBox spacing="10">
+                <Button text="📄 PDF Report" styleClass="btn-primary"   onAction="#exportStudentPDF" prefWidth="140"/>
+                <Button text="📊 CSV Export" styleClass="btn-secondary" onAction="#exportStudentCSV" prefWidth="140"/>
+            </HBox>
+        </VBox>
+
+        <!-- Attendance Reports -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12">
+            <Label text="📋 Attendance Reports" styleClass="card-title"/>
+            <Label text="Generate attendance summary reports with percentage calculations and risk levels."
+                   wrapText="true" styleClass="card-body"/>
+            <HBox spacing="10">
+                <Button text="📄 PDF Report" styleClass="btn-primary"   onAction="#exportAttendancePDF" prefWidth="140"/>
+                <Button text="📊 CSV Export" styleClass="btn-secondary" onAction="#exportAttendanceCSV" prefWidth="140"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="16">
+        <!-- Alert Reports -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12">
+            <Label text="⚠️ Alerts Report" styleClass="card-title"/>
+            <Label text="Export all prediction alerts including critical attendance and performance warnings."
+                   wrapText="true" styleClass="card-body"/>
+            <HBox spacing="10">
+                <Button text="📄 PDF Report" styleClass="btn-primary" onAction="#exportAlertsPDF" prefWidth="140"/>
+            </HBox>
+        </VBox>
+
+        <!-- Backup -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12">
+            <Label text="💾 Data Backup" styleClass="card-title"/>
+            <Label text="Create a complete data backup of all students, attendance, and alerts to CSV files."
+                   wrapText="true" styleClass="card-body"/>
+            <HBox spacing="10">
+                <Button text="💾 Full Backup" styleClass="btn-success" onAction="#runFullBackup" prefWidth="140"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Generated Reports Log -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="8">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="📁 Generated Reports" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+            <Button text="Open Reports Folder" styleClass="btn-ghost" onAction="#openReportsFolder"/>
+        </HBox>
+        <ListView fx:id="reportsList" VBox.vgrow="ALWAYS" prefHeight="300" styleClass="reports-list"/>
+    </VBox>
+
+    <!-- Status -->
+    <Label fx:id="statusLabel" text="Ready to generate reports." styleClass="status-label"/>
+</VBox>

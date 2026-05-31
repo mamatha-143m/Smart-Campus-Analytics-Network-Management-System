@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartcampus.controller.HomeController"
+            fitToWidth="true" styleClass="content-scroll">
+
+    <VBox spacing="20" styleClass="content-pane">
+        <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+        <!-- Page header -->
+        <VBox spacing="4">
+            <Label text="Dashboard Overview" styleClass="page-title"/>
+            <Label fx:id="welcomeLabel" text="Welcome back!" styleClass="page-subtitle"/>
+        </VBox>
+
+        <!-- KPI Cards row -->
+        <HBox spacing="16">
+            <VBox styleClass="kpi-card, kpi-blue"   HBox.hgrow="ALWAYS" spacing="6" alignment="CENTER">
+                <Label text="👥" style="-fx-font-size:28px;"/>
+                <Label fx:id="totalStudentsLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Total Students"       styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card, kpi-green"  HBox.hgrow="ALWAYS" spacing="6" alignment="CENTER">
+                <Label text="✅" style="-fx-font-size:28px;"/>
+                <Label fx:id="avgAttendanceLabel" text="0%" styleClass="kpi-number"/>
+                <Label text="Avg Attendance"       styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card, kpi-orange" HBox.hgrow="ALWAYS" spacing="6" alignment="CENTER">
+                <Label text="⚠️" style="-fx-font-size:28px;"/>
+                <Label fx:id="alertCountLabel"    text="0" styleClass="kpi-number"/>
+                <Label text="Active Alerts"        styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card, kpi-purple" HBox.hgrow="ALWAYS" spacing="6" alignment="CENTER">
+                <Label text="🌐" style="-fx-font-size:28px;"/>
+                <Label fx:id="networkUsersLabel"  text="0" styleClass="kpi-number"/>
+                <Label text="Network Users"        styleClass="kpi-label"/>
+            </VBox>
+        </HBox>
+
+        <!-- Charts row -->
+        <HBox spacing="16">
+            <!-- Attendance pie chart -->
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
+                <Label text="Attendance Distribution" styleClass="card-title"/>
+                <StackPane fx:id="attendancePiePane" prefHeight="280"/>
+            </VBox>
+            <!-- Students by dept pie chart -->
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
+                <Label text="Students by Department" styleClass="card-title"/>
+                <StackPane fx:id="deptPiePane" prefHeight="280"/>
+            </VBox>
+        </HBox>
+
+        <!-- CGPA bar chart -->
+        <VBox styleClass="card" spacing="10">
+            <Label text="CGPA Distribution" styleClass="card-title"/>
+            <StackPane fx:id="cgpaBarPane" prefHeight="260"/>
+        </VBox>
+
+        <!-- Recent alerts table -->
+        <VBox styleClass="card" spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Recent Alerts" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                <Button text="Run Prediction Engine" styleClass="btn-primary" onAction="#runPrediction"/>
+                <Button text="Resolve All"           styleClass="btn-danger"  onAction="#resolveAllAlerts"/>
+            </HBox>
+            <TableView fx:id="alertsTable" prefHeight="200" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="alertStudentCol"  text="Student"     prefWidth="120"/>
+                    <TableColumn fx:id="alertTypeCol"     text="Type"        prefWidth="160"/>
+                    <TableColumn fx:id="alertMessageCol"  text="Message"     prefWidth="440"/>
+                    <TableColumn fx:id="alertStatusCol"   text="Status"      prefWidth="90"/>
+                    <TableColumn fx:id="alertDateCol"     text="Created"     prefWidth="140"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

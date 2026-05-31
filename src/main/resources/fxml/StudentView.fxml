@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartcampus.controller.StudentController"
+      styleClass="content-pane" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Student Management" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+        <Button text="+ Add Student" styleClass="btn-primary" onAction="#openAddDialog"/>
+        <Button text="Export PDF"    styleClass="btn-secondary" onAction="#exportPDF"/>
+        <Button text="Export CSV"    styleClass="btn-secondary" onAction="#exportCSV"/>
+    </HBox>
+
+    <!-- Search & filter bar -->
+    <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+        <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+        <Label text="🔍" style="-fx-font-size:16px;"/>
+        <TextField fx:id="searchField" promptText="Search by name, ID, email, department..."
+                   prefWidth="320" styleClass="search-field" onKeyReleased="#handleSearch"/>
+        <ComboBox fx:id="deptFilterCombo" promptText="Filter by Department" prefWidth="200" onAction="#handleSearch"/>
+        <ComboBox fx:id="semFilterCombo"  promptText="Semester" prefWidth="130" onAction="#handleSearch"/>
+        <Button text="Clear" styleClass="btn-ghost" onAction="#clearFilters"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="countLabel" text="0 students" styleClass="count-label"/>
+    </HBox>
+
+    <!-- Students Table -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="8">
+        <TableView fx:id="studentTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="colId"       text="#"            prefWidth="45"/>
+                <TableColumn fx:id="colStudId"   text="Student ID"   prefWidth="110"/>
+                <TableColumn fx:id="colName"     text="Full Name"    prefWidth="170"/>
+                <TableColumn fx:id="colDept"     text="Department"   prefWidth="180"/>
+                <TableColumn fx:id="colSem"      text="Sem"          prefWidth="50"/>
+                <TableColumn fx:id="colSection"  text="Sec"          prefWidth="50"/>
+                <TableColumn fx:id="colCgpa"     text="CGPA"         prefWidth="65"/>
+                <TableColumn fx:id="colEmail"    text="Email"        prefWidth="200"/>
+                <TableColumn fx:id="colPhone"    text="Phone"        prefWidth="110"/>
+                <TableColumn fx:id="colAdmDate"  text="Admitted"     prefWidth="100"/>
+                <TableColumn fx:id="colActions"  text="Actions"      prefWidth="140"/>
+            </columns>
+            <placeholder>
+                <Label text="No students found. Click '+ Add Student' to get started."
+                       style="-fx-text-fill:#9e9e9e; -fx-font-size:13px;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

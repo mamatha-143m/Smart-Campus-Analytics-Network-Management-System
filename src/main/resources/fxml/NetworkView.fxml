@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartcampus.controller.NetworkController"
+      styleClass="content-pane" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Network Monitoring" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+        <Button text="▶ Start Simulation" styleClass="btn-success"  onAction="#startSimulation"  fx:id="startBtn"/>
+        <Button text="⏹ Stop"             styleClass="btn-danger"   onAction="#stopSimulation"   fx:id="stopBtn" disable="true"/>
+        <Button text="↺ Refresh"          styleClass="btn-secondary" onAction="#refreshLogs"/>
+        <Button text="Simulate QoS"       styleClass="btn-primary"   onAction="#showQoS"/>
+    </HBox>
+
+    <!-- Live KPIs -->
+    <HBox spacing="16">
+        <VBox styleClass="kpi-card, kpi-blue"   HBox.hgrow="ALWAYS" spacing="6" alignment="CENTER">
+            <Label text="📡" style="-fx-font-size:26px;"/>
+            <Label fx:id="totalBwLabel"    text="0 MB"   styleClass="kpi-number"/>
+            <Label text="Total Bandwidth"  styleClass="kpi-label"/>
+        </VBox>
+        <VBox styleClass="kpi-card, kpi-green"  HBox.hgrow="ALWAYS" spacing="6" alignment="CENTER">
+            <Label text="👥" style="-fx-font-size:26px;"/>
+            <Label fx:id="activeUsersLabel" text="0"      styleClass="kpi-number"/>
+            <Label text="Active Users"      styleClass="kpi-label"/>
+        </VBox>
+        <VBox styleClass="kpi-card, kpi-orange" HBox.hgrow="ALWAYS" spacing="6" alignment="CENTER">
+            <Label text="🚫" style="-fx-font-size:26px;"/>
+            <Label fx:id="blockedLabel"    text="0"       styleClass="kpi-number"/>
+            <Label text="Blocked"          styleClass="kpi-label"/>
+        </VBox>
+        <VBox styleClass="kpi-card, kpi-purple" HBox.hgrow="ALWAYS" spacing="6" alignment="CENTER">
+            <Label text="📊" style="-fx-font-size:26px;"/>
+            <Label fx:id="totalLogsLabel"  text="0"       styleClass="kpi-number"/>
+            <Label text="Total Log Entries" styleClass="kpi-label"/>
+        </VBox>
+    </HBox>
+
+    <!-- Chart + Log split -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <!-- Bandwidth chart -->
+        <VBox styleClass="card" prefWidth="420" spacing="8">
+            <Label text="🌐 Bandwidth by Protocol" styleClass="card-title"/>
+            <StackPane fx:id="bwChartPane" prefHeight="250" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- Live log table -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="📋 Live Traffic Log (last 50)" styleClass="card-title"/>
+            <TableView fx:id="logTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="colIp"        text="IP Address"   prefWidth="130"/>
+                    <TableColumn fx:id="colProtocol"  text="Protocol"     prefWidth="80"/>
+                    <TableColumn fx:id="colBw"        text="Bandwidth"    prefWidth="100"/>
+                    <TableColumn fx:id="colPriority"  text="Priority"     prefWidth="80"/>
+                    <TableColumn fx:id="colStatus"    text="Status"       prefWidth="90"/>
+                    <TableColumn fx:id="colLogTime"   text="Time"         prefWidth="130"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+
+    <!-- Simulation status bar -->
+    <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+        <padding><Insets top="8" right="16" bottom="8" left="16"/></padding>
+        <Label text="Simulation:" style="-fx-font-weight:bold;"/>
+        <Label fx:id="simStatusLabel" text="Idle" style="-fx-text-fill:#9e9e9e;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="simTickLabel" text="Events: 0" styleClass="count-label"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "SmartCampus - Launch",
+            "request": "launch",
+            "mainClass": "com.smartcampus.app.MainApp",
+            "projectName": "SmartCampus",
+            "vmArgs": "--module-path \"${env:PATH_TO_FX}\" --add-modules javafx.controls,javafx.fxml,javafx.swing --add-opens javafx.base/com.sun.javafx.reflect=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED"
+        }
+    ]
+}

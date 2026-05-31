@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.smartcampus.controller.LoginController"
+           styleClass="root-pane"
+           prefWidth="700" prefHeight="480">
+
+    <!-- Background gradient panels -->
+    <HBox spacing="0">
+        <!-- Left branding panel -->
+        <VBox styleClass="login-brand-panel" prefWidth="300" alignment="CENTER" spacing="18">
+            <padding><Insets top="40" right="30" bottom="40" left="30"/></padding>
+            <Label text="🎓" style="-fx-font-size:52px;"/>
+            <Label text="SmartCampus" styleClass="brand-title"/>
+            <Label text="Analytics &amp; Network" styleClass="brand-subtitle"/>
+            <Label text="Management System" styleClass="brand-subtitle"/>
+            <Separator style="-fx-background-color:rgba(255,255,255,0.4);" prefWidth="180"/>
+            <Label text="v1.0 — Production Release" styleClass="brand-version"/>
+            <VBox spacing="8" style="-fx-padding:20 0 0 0;">
+                <Label text="✓  Student Management" styleClass="feature-label"/>
+                <Label text="✓  Attendance Tracking" styleClass="feature-label"/>
+                <Label text="✓  Analytics Dashboard" styleClass="feature-label"/>
+                <Label text="✓  Network Monitoring" styleClass="feature-label"/>
+                <Label text="✓  AI-Powered Alerts" styleClass="feature-label"/>
+            </VBox>
+        </VBox>
+
+        <!-- Right login form panel -->
+        <VBox styleClass="login-form-panel" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="0">
+            <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+
+            <Label text="Welcome Back" styleClass="login-title"/>
+            <Label text="Sign in to your account" styleClass="login-subtitle"/>
+
+            <VBox spacing="14" style="-fx-padding:30 0 0 0;" maxWidth="320">
+                <!-- Role selector -->
+                <VBox spacing="5">
+                    <Label text="Login As" styleClass="field-label"/>
+                    <ComboBox fx:id="roleCombo" prefWidth="320" styleClass="login-combo"/>
+                </VBox>
+
+                <!-- Username -->
+                <VBox spacing="5">
+                    <Label text="Username" styleClass="field-label"/>
+                    <TextField fx:id="usernameField" promptText="Enter your username"
+                               prefWidth="320" styleClass="login-field"/>
+                </VBox>
+
+                <!-- Password -->
+                <VBox spacing="5">
+                    <Label text="Password" styleClass="field-label"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter your password"
+                                   prefWidth="320" styleClass="login-field"/>
+                </VBox>
+
+                <!-- Error label -->
+                <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" maxWidth="320"/>
+
+                <!-- Login Button -->
+                <Button fx:id="loginBtn" text="Sign In" prefWidth="320" prefHeight="44"
+                        styleClass="login-btn" onAction="#handleLogin" defaultButton="true"/>
+
+                <!-- Demo hint -->
+                <VBox spacing="3" alignment="CENTER" style="-fx-padding:10 0 0 0;">
+                    <Label text="Demo Credentials:" styleClass="hint-title"/>
+                    <Label text="Admin: admin / admin123" styleClass="hint-label"/>
+                    <Label text="Faculty: dr.kumar / faculty123" styleClass="hint-label"/>
+                    <Label text="Student: alice.s / student123" styleClass="hint-label"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </HBox>
+</StackPane>

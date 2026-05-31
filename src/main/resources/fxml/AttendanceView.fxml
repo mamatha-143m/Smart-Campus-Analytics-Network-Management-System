@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartcampus.controller.AttendanceController"
+      styleClass="content-pane" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <Label text="Attendance Management" styleClass="page-title"/>
+
+    <!-- Controls row -->
+    <HBox styleClass="card" spacing="14" alignment="CENTER_LEFT">
+        <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+        <VBox spacing="4">
+            <Label text="Subject" styleClass="field-label"/>
+            <ComboBox fx:id="subjectCombo" prefWidth="220" promptText="Select subject"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Date" styleClass="field-label"/>
+            <DatePicker fx:id="datePicker" prefWidth="160"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="View Mode" styleClass="field-label"/>
+            <ComboBox fx:id="viewModeCombo" prefWidth="160"/>
+        </VBox>
+        <VBox spacing="4" style="-fx-padding:18 0 0 0;">
+            <Button text="Load" styleClass="btn-primary" onAction="#loadAttendance" prefHeight="34"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <VBox spacing="4" style="-fx-padding:18 0 0 0;">
+            <Button text="Mark All Present" styleClass="btn-success" onAction="#markAllPresent" prefHeight="34"/>
+        </VBox>
+        <VBox spacing="4" style="-fx-padding:18 0 0 0;">
+            <Button text="Save Attendance" styleClass="btn-primary" onAction="#saveAttendance" prefHeight="34"/>
+        </VBox>
+    </HBox>
+
+    <!-- Summary bar -->
+    <HBox styleClass="card" spacing="30" alignment="CENTER">
+        <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+        <VBox alignment="CENTER" spacing="2">
+            <Label fx:id="totalLabel"   text="0" style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#1565c0;"/>
+            <Label text="Total" styleClass="kpi-label"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="2">
+            <Label fx:id="presentLabel" text="0" style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#2e7d32;"/>
+            <Label text="Present" styleClass="kpi-label"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="2">
+            <Label fx:id="absentLabel"  text="0" style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#c62828;"/>
+            <Label text="Absent" styleClass="kpi-label"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="2">
+            <Label fx:id="lateLabel"    text="0" style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#e65100;"/>
+            <Label text="Late" styleClass="kpi-label"/>
+        </VBox>
+        <VBox alignment="CENTER" spacing="2">
+            <Label fx:id="avgPctLabel"  text="0%" style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#6a1b9a;"/>
+            <Label text="Avg Attendance" styleClass="kpi-label"/>
+        </VBox>
+    </HBox>
+
+    <!-- Attendance Table -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="8">
+        <TableView fx:id="attendanceTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="colStudId"   text="Student ID"  prefWidth="110"/>
+                <TableColumn fx:id="colName"     text="Name"        prefWidth="180"/>
+                <TableColumn fx:id="colDate"     text="Date"        prefWidth="110"/>
+                <TableColumn fx:id="colSubject"  text="Subject"     prefWidth="200"/>
+                <TableColumn fx:id="colStatus"   text="Status"      prefWidth="130"/>
+                <TableColumn fx:id="colPct"      text="Overall %"   prefWidth="100"/>
+            </columns>
+            <placeholder>
+                <Label text="Select a subject and date, then click 'Load' to view attendance."
+                       style="-fx-text-fill:#9e9e9e; -fx-font-size:13px;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

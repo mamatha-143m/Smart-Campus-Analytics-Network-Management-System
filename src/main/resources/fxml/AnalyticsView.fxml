@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartcampus.controller.AnalyticsController"
+            fitToWidth="true" styleClass="content-scroll">
+
+    <VBox spacing="20" styleClass="content-pane">
+        <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Analytics Dashboard" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="subjectCombo" prefWidth="260" promptText="Select Subject for analysis"/>
+            <Button text="Refresh Charts" styleClass="btn-primary" onAction="#refreshCharts"/>
+        </HBox>
+
+        <!-- Row 1: Attendance pie + Department pie -->
+        <HBox spacing="16">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="📊 Attendance Distribution" styleClass="card-title"/>
+                <StackPane fx:id="attPiePane" prefHeight="300"/>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="🏫 Students by Department" styleClass="card-title"/>
+                <StackPane fx:id="deptPiePane" prefHeight="300"/>
+            </VBox>
+        </HBox>
+
+        <!-- Row 2: Attendance bar per student -->
+        <VBox styleClass="card" spacing="8">
+            <Label text="👤 Attendance % per Student (Selected Subject)" styleClass="card-title"/>
+            <StackPane fx:id="attBarPane" prefHeight="300"/>
+        </VBox>
+
+        <!-- Row 3: Trend + CGPA -->
+        <HBox spacing="16">
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="📅 Attendance Trend (30 days)" styleClass="card-title"/>
+                <StackPane fx:id="trendBarPane" prefHeight="280"/>
+            </VBox>
+            <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="🎓 CGPA Distribution" styleClass="card-title"/>
+                <StackPane fx:id="cgpaBarPane" prefHeight="280"/>
+            </VBox>
+        </HBox>
+
+        <!-- Row 4: Network -->
+        <VBox styleClass="card" spacing="8">
+            <Label text="🌐 Network Bandwidth by Protocol (24h)" styleClass="card-title"/>
+            <StackPane fx:id="networkPiePane" prefHeight="280"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>
